@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataVault - Create Account</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 20px;
+        }
+
+        .signup-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .logo-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+
+        .logo h1 {
+            color: #1a1a2e;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            color: #333;
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper svg {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: #999;
+            transition: fill 0.3s;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 14px 14px 48px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input:focus + svg,
+        .input-wrapper:focus-within svg {
+            fill: #667eea;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .password-toggle:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .password-toggle svg {
+            width: 18px;
+            height: 18px;
+            fill: #999;
+            transition: all 0.3s ease;
+        }
+
+        .password-toggle:hover svg {
+            fill: #667eea;
+        }
+
+        .password-toggle.active .eye-icon {
+            display: none;
+        }
+
+        .password-toggle.active .eye-slash-icon {
+            display: flex;
+        }
+
+
+        .form-group input::placeholder {
+            color: #aaa;
+        }
+
+        .form-group input.error {
+            border-color: #e74c3c;
+        }
+
+        .password-requirements {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+            padding-left: 5px;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            margin-top: 10px;
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .signup-btn:active {
+            transform: translateY(0);
+        }
+
+        .signup-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .divider span {
+            padding: 0 15px;
+        }
+
+        .login-link {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .password-match {
+            color: #2e7d32;
+            font-size: 12px;
+            margin-top: 5px;
+            padding-left: 5px;
+            display: none;
+        }
+
+        .password-mismatch {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            padding-left: 5px;
+            display: none;
+        }
+
+        .password-match.show {
+            display: block;
+        }
+
+        .password-mismatch.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 12H5c-.55 0-1-.45-1-1V9c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v8c0 .55-.45 1-1 1z"/>
+                </svg>
+            </div>
+            <h1>DataVault</h1>
+            <p>Create Your Account</p>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            Please fill in all fields correctly.
+        </div>
+
+        <div class="success-message" id="successMessage">
+            Account created successfully! Redirecting to login...
+        </div>
+
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="userId">User ID</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="userId" 
+                        name="userId" 
+                        placeholder="Choose a User ID"
+                        required
+                        autocomplete="username"
+                    >
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Create a password"
+                        required
+                        autocomplete="new-password"
+                    >
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                    <button type="button" class="password-toggle" data-target="password" aria-label="Toggle password visibility">
+                        <svg class="eye-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                        </svg>
+                        <svg class="eye-slash-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                            <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92C19.84 14.86 20.8 13.18 21 11.5c-1.73-4.39-6-7.5-11-7.5-1.86 0-3.41.5-4.86 1.34l2.15 2.15C8.65 7.87 10.23 7 12 7zm-1 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-4.94 4.94l3.06 3.06c.39.39 1.02.39 1.41 0l2.83-2.83L14.06 17l-2.83-2.83-.39-.39c-.39-.39-1.02-.39-1.41 0l-2.83 2.83zm9.88-9.88l-3.06-3.06c-.39-.39-1.02-.39-1.41 0L9.17 7l2.83 2.83.39.39c.39.39 1.02.39 1.41 0l2.83-2.83z"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="password-requirements">Use at least 6 characters</p>
+            </div>
+
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <div class="input-wrapper">
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        name="confirmPassword" 
+                        placeholder="Re-enter your password"
+                        required
+                        autocomplete="new-password"
+                    >
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                    <button type="button" class="password-toggle" data-target="confirmPassword" aria-label="Toggle password visibility">
+                        <svg class="eye-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                        </svg>
+                        <svg class="eye-slash-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                            <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92C19.84 14.86 20.8 13.18 21 11.5c-1.73-4.39-6-7.5-11-7.5-1.86 0-3.41.5-4.86 1.34l2.15 2.15C8.65 7.87 10.23 7 12 7zm-1 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-4.94 4.94l3.06 3.06c.39.39 1.02.39 1.41 0l2.83-2.83L14.06 17l-2.83-2.83-.39-.39c-.39-.39-1.02-.39-1.41 0l-2.83 2.83zm9.88-9.88l-3.06-3.06c-.39-.39-1.02-.39-1.41 0L9.17 7l2.83 2.83.39.39c.39.39 1.02.39 1.41 0l2.83-2.83z"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="password-match" id="passwordMatch">✓ Passwords match</p>
+                <p class="password-mismatch" id="passwordMismatch">✗ Passwords do not match</p>
+            </div>
+
+
+            <button type="submit" class="signup-btn" id="signupBtn">Create Account</button>
+        </form>
+
+        <div class="divider">
+            <span>or</span>
+        </div>
+
+        <p class="login-link">
+            Already have an account? <a href="login.html">Sign in</a>
+        </p>
+    </div>
+
+    <script>
+        const signupForm = document.getElementById('signupForm');
+        const userIdInput = document.getElementById('userId');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const signupBtn = document.getElementById('signupBtn');
+        const passwordMatch = document.getElementById('passwordMatch');
+        const passwordMismatch = document.getElementById('passwordMismatch');
+
+        // Real-time password matching
+        confirmPasswordInput.addEventListener('input', function() {
+            const password = passwordInput.value;
+            const confirmPassword = this.value;
+
+            if (confirmPassword.length > 0) {
+                if (password === confirmPassword) {
+                    passwordMatch.classList.add('show');
+                    passwordMismatch.classList.remove('show');
+                    confirmPasswordInput.classList.remove('error');
+                } else {
+                    passwordMatch.classList.remove('show');
+                    passwordMismatch.classList.add('show');
+                    confirmPasswordInput.classList.add('error');
+                }
+            } else {
+                passwordMatch.classList.remove('show');
+                passwordMismatch.classList.remove('show');
+                confirmPasswordInput.classList.remove('error');
+            }
+        });
+
+        // Clear error on input
+        userIdInput.addEventListener('input', function() {
+            errorMessage.classList.remove('show');
+        });
+
+        passwordInput.addEventListener('input', function() {
+            errorMessage.classList.remove('show');
+        });
+
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userId = userIdInput.value.trim();
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+
+            // Reset states
+            errorMessage.classList.remove('show');
+            successMessage.classList.remove('show');
+
+            // Validation
+            if (!userId) {
+                showError('Please enter a User ID.');
+                userIdInput.focus();
+                return;
+            }
+
+            if (userId.length < 3) {
+                showError('User ID must be at least 3 characters long.');
+                userIdInput.focus();
+                return;
+            }
+
+            if (!password) {
+                showError('Please enter a password.');
+                passwordInput.focus();
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('Password must be at least 6 characters long.');
+                passwordInput.focus();
+                return;
+            }
+
+            if (!confirmPassword) {
+                showError('Please confirm your password.');
+                confirmPasswordInput.focus();
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showError('Passwords do not match. Please try again.');
+                confirmPasswordInput.classList.add('error');
+                confirmPasswordInput.focus();
+                return;
+            }
+
+            // Simulate account creation
+            signupBtn.disabled = true;
+            signupBtn.textContent = 'Creating account...';
+
+            setTimeout(() => {
+                // Store user in localStorage for demo purposes
+                const users = JSON.parse(localStorage.getItem('datavault_users') || '[]');
+                
+                // Check if user already exists
+                const userExists = users.some(u => u.userId === userId);
+                
+                if (userExists) {
+                    showError('This User ID is already taken. Please choose another.');
+                    signupBtn.disabled = false;
+                    signupBtn.textContent = 'Create Account';
+                    return;
+                }
+
+                // Add new user
+                users.push({ userId: userId, password: password });
+                localStorage.setItem('datavault_users', JSON.stringify(users));
+
+                // Show success message
+                successMessage.textContent = 'Account created successfully! Redirecting to login...';
+                successMessage.classList.add('show');
+                signupBtn.textContent = 'Account Created!';
+
+                // Redirect to login after 2 seconds
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }, 1000);
+        });
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            successMessage.classList.remove('show');
+        }
+
+        // Password visibility toggle
+        document.querySelectorAll('.password-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const targetId = this.dataset.target;
+                const input = document.getElementById(targetId);
+                const isPassword = input.type === 'password';
+
+                input.type = isPassword ? 'text' : 'password';
+                this.classList.toggle('active', !isPassword);
+            });
+        });
+    </script>
+
+</body>
+</html>
+

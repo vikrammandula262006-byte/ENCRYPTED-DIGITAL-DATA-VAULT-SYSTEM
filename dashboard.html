@@ -1,0 +1,760 @@
+st<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataVault - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        .logo-text h1 {
+            color: #1a1a2e;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info .username {
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-info .status {
+            color: #2e7d32;
+            font-size: 12px;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .upload-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            height: fit-content;
+        }
+
+        .upload-section h2 {
+            color: #1a1a2e;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .upload-section h2 svg {
+            width: 24px;
+            height: 24px;
+            fill: #667eea;
+        }
+
+.upload-area {
+            border: 2px dashed #667eea;
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .upload-area:hover {
+            background: #e8f4ff;
+            border-color: #764ba2;
+        }
+
+        .upload-area svg {
+            width: 50px;
+            height: 50px;
+            fill: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .upload-area p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .upload-area .browse {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .selected-file {
+            margin-top: 15px;
+            padding: 12px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .selected-file.show {
+            display: block;
+        }
+
+        .selected-file .file-name {
+            color: #2e7d32;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .upload-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .upload-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .files-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .files-section h2 {
+            color: #1a1a2e;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .files-section h2 svg {
+            width: 24px;
+            height: 24px;
+            fill: #667eea;
+        }
+
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .file-card {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .file-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .file-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .file-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        .file-name {
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 5px;
+            word-break: break-all;
+        }
+
+        .file-size {
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+.open-btn, .download-btn, .delete-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .open-btn {
+            background: #667eea;
+            color: white;
+        }
+
+        .open-btn:hover {
+            background: #764ba2;
+        }
+
+        .download-btn {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .download-btn:hover {
+            background: #1b5e20;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        .no-files {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .no-files svg {
+            width: 60px;
+            height: 60px;
+            fill: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .no-files p {
+            font-size: 14px;
+        }
+
+        .storage-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .storage-info .used {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .storage-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .storage-bar .used-bar {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-section">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 12H5c-.55 0-1-.45-1-1V9c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v8c0 .55-.45 1-1 1z"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <h1>DataVault</h1>
+                <p>Secure File Storage</p>
+            </div>
+        </div>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="username" id="displayUsername">Welcome, User</div>
+                <div class="status">Logged In</div>
+            </div>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="upload-section">
+            <h2>
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/>
+                </svg>
+                Upload File
+            </h2>
+            
+            <div class="success-message" id="successMessage">File uploaded successfully!</div>
+            <div class="error-message" id="errorMessage">Error uploading file.</div>
+
+<div class="upload-area" id="uploadArea">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                </svg>
+                <p>Drag & drop files here</p>
+                <p>or <span class="browse">browse</span> from system</p>
+            </div>
+            <input type="file" id="fileInput" accept="*/*" style="display: block; margin: 15px 0;">
+
+            <div class="selected-file" id="selectedFile">
+                <div class="file-name" id="fileName"></div>
+            </div>
+
+            <button class="upload-btn" id="uploadBtn" disabled>Upload File</button>
+
+<div class="storage-info">
+                <div class="used">Storage Used: <span id="storageUsed">0 KB</span> / 100 MB</div>
+                <div class="storage-bar">
+                    <div class="used-bar" id="storageBar" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="files-section">
+            <h2>
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+                </svg>
+                My Files
+            </h2>
+            <div class="files-grid" id="filesGrid">
+                <!-- Files will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get current user from sessionStorage
+        const currentUser = sessionStorage.getItem('datavault_current_user');
+        
+        if (!currentUser) {
+            // If no user is logged in, redirect to login
+            window.location.href = 'login.html';
+        }
+
+        // Display username
+        document.getElementById('displayUsername').textContent = `Welcome, ${currentUser}`;
+
+        // File storage key
+        const filesStorageKey = `datavault_files_${currentUser}`;
+
+        // DOM elements
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const selectedFile = document.getElementById('selectedFile');
+        const fileName = document.getElementById('fileName');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const filesGrid = document.getElementById('filesGrid');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const storageUsed = document.getElementById('storageUsed');
+        const storageBar = document.getElementById('storageBar');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+let selectedFileData = null;
+        const MAX_STORAGE = 100 * 1024 * 1024; // 100MB
+
+        // Load files on page load
+        loadFiles();
+
+        // Click on upload area to trigger file input
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // Handle file selection
+        fileInput.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const file = this.files[0];
+                
+// Check file size
+                if (file.size > MAX_STORAGE) {
+                    showError('File size exceeds 100MB limit.');
+                    return;
+                }
+
+                selectedFileData = file;
+                fileName.textContent = file.name + ` (${formatFileSize(file.size)})`;
+                selectedFile.classList.add('show');
+                uploadBtn.disabled = false;
+                successMessage.classList.remove('show');
+                errorMessage.classList.remove('show');
+            }
+        });
+
+        // Drag and drop support
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.background = '#e8f4ff';
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.background = '#f8f9fa';
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.background = '#f8f9fa';
+            
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                const file = e.dataTransfer.files[0];
+                
+                if (file.size > MAX_STORAGE) {
+                    showError('File size exceeds 100MB limit.');
+                    return;
+                }
+
+                selectedFileData = file;
+                fileName.textContent = file.name + ` (${formatFileSize(file.size)})`;
+                selectedFile.classList.add('show');
+                uploadBtn.disabled = false;
+                successMessage.classList.remove('show');
+                errorMessage.classList.remove('show');
+            }
+        });
+
+        // Upload file
+        uploadBtn.addEventListener('click', function() {
+            if (!selectedFileData) return;
+
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                // Get existing files
+                const files = JSON.parse(localStorage.getItem(filesStorageKey) || '[]');
+                
+                // Calculate current storage used
+                const currentUsed = files.reduce((sum, f) => sum + f.size, 0);
+                
+                // Check if adding this file would exceed limit
+                if (currentUsed + selectedFileData.size > MAX_STORAGE) {
+                    showError('Storage limit would be exceeded.');
+                    return;
+                }
+
+                // Create file object
+                const fileObj = {
+                    id: Date.now(),
+                    name: selectedFileData.name,
+                    size: selectedFileData.size,
+                    type: selectedFileData.type,
+                    data: e.target.result, // Base64 encoded file
+                    uploadDate: new Date().toISOString()
+                };
+
+                // Add to files array
+                files.push(fileObj);
+                
+                // Save to localStorage
+                localStorage.setItem(filesStorageKey, JSON.stringify(files));
+
+                // Reset upload area
+                selectedFile.classList.remove('show');
+                selectedFileData = null;
+                fileInput.value = '';
+                uploadBtn.disabled = true;
+
+                // Show success message
+                showSuccess('File uploaded successfully!');
+                
+                // Reload files
+                loadFiles();
+            };
+
+            reader.onerror = function() {
+                showError('Error reading file.');
+            };
+
+            reader.readAsDataURL(selectedFileData);
+        });
+
+        // Load and display files
+        function loadFiles() {
+            const files = JSON.parse(localStorage.getItem(filesStorageKey) || '[]');
+            
+            // Update storage info
+            const totalUsed = files.reduce((sum, f) => sum + f.size, 0);
+            storageUsed.textContent = formatFileSize(totalUsed);
+            storageBar.style.width = `${(totalUsed / MAX_STORAGE) * 100}%`;
+
+            // Clear files grid
+            filesGrid.innerHTML = '';
+
+            if (files.length === 0) {
+                filesGrid.innerHTML = `
+                    <div class="no-files">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 12H5c-.55 0-1-.45-1-1V9c0-.55.45-1 1-1h14c.55 0 1 .45 1 1v8c0 .55-.45 1-1 1z"/>
+                        </svg>
+                        <p>No files uploaded yet.<br>Upload files from your system to get started.</p>
+                    </div>
+                `;
+                return;
+            }
+
+// Display each file
+            files.forEach(file => {
+                const fileCard = document.createElement('div');
+                fileCard.className = 'file-card';
+                fileCard.innerHTML = `
+                    <div class="file-icon">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                        </svg>
+                    </div>
+                    <div class="file-name">${file.name}</div>
+                    <div class="file-size">${formatFileSize(file.size)}</div>
+                    <div class="file-actions">
+                        <button class="open-btn" onclick="openFile(${file.id})">Open</button>
+                        <button class="download-btn" onclick="downloadFile(${file.id})">Download</button>
+                        <button class="delete-btn" onclick="deleteFile(${file.id})">Delete</button>
+                    </div>
+                `;
+                filesGrid.appendChild(fileCard);
+            });
+        }
+
+// Download file
+        function downloadFile(fileId) {
+            const files = JSON.parse(localStorage.getItem(filesStorageKey) || '[]');
+            const file = files.find(f => f.id === fileId);
+            
+            if (file) {
+                const link = document.createElement('a');
+                link.href = file.data;
+                link.download = file.name;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        }
+
+// Open file in new tab to view
+        function openFile(fileId) {
+            const files = JSON.parse(localStorage.getItem(filesStorageKey) || '[]');
+            const file = files.find(f => f.id === fileId);
+            
+            if (file) {
+                // Open in new tab to view without downloading
+                const newWindow = window.open('', '_blank');
+                if (file.type.startsWith('image/')) {
+                    // For images, display the image
+                    newWindow.document.write('<img src="' + file.data + '" style="max-width:100%;height:auto;">');
+                } else if (file.type === 'application/pdf') {
+                    // For PDFs, display the PDF
+                    newWindow.document.write('<iframe src="' + file.data + '" style="width:100%;height:100vh;border:none;"></iframe>');
+                } else if (file.type.startsWith('text/')) {
+                    // For text files, display the content
+                    fetch(file.data)
+                        .then(res => res.text())
+                        .then(text => {
+                            newWindow.document.write('<pre style="padding:20px;font-family:monospace;white-space:pre-wrap;">' + text + '</pre>');
+                        });
+                } else {
+                    // For other files, display info and offer to download
+                    newWindow.document.write('<div style="padding:40px;text-align:center;font-family:Segoe UI,sans-serif;"><h2>' + file.name + '</h2><p>File Type: ' + file.type + '</p><p>Size: ' + formatFileSize(file.size) + '</p><p>This file type cannot be previewed directly.</p><a href="' + file.data + '" download="' + file.name + '" style="display:inline-block;padding:12px 24px;background:#667eea;color:white;text-decoration:none;border-radius:8px;margin-top:20px;">Download File</a></div>');
+                }
+            }
+        }
+
+        // Delete file
+        function deleteFile(fileId) {
+            if (!confirm('Are you sure you want to delete this file?')) return;
+            
+            let files = JSON.parse(localStorage.getItem(filesStorageKey) || '[]');
+            files = files.filter(f => f.id !== fileId);
+            localStorage.setItem(filesStorageKey, JSON.stringify(files));
+            
+            showSuccess('File deleted successfully!');
+            loadFiles();
+        }
+
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.classList.add('show');
+            errorMessage.classList.remove('show');
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show error message
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            successMessage.classList.remove('show');
+            setTimeout(() => {
+                errorMessage.classList.remove('show');
+            }, 3000);
+        }
+
+        // Logout
+        logoutBtn.addEventListener('click', function() {
+            sessionStorage.removeItem('datavault_current_user');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
+
